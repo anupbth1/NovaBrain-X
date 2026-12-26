@@ -1,0 +1,10 @@
+[project]
+name = "novabrain"
+version = "1.0.0"
+description = "Unified NovaBrain: Neural + Cognitive Engine"
+packages = find.packages(where=".")
+python_requires = ">=3.8"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"

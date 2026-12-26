@@ -1,0 +1,35 @@
+# NovaBrain monorepo - gitignore
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Cache
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pyc
+
+# Large datasets
+*.bin
+
+# Environment
+.env
+
+# IDE/OS
+.DS_Store
+Thumbs.db
+
+# Python packaging
+novabrain.egg-info/
+NovaBrain.egg-info/
+.venv/
+.tox/
+
+# Colab generated checkpoints
+colab/*.pt
+
+# Experiment checkpoint backups
+**/checkpoint_backup*
+*.safetensors

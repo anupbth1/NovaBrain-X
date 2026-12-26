@@ -1,0 +1,58 @@
+# NovaBrain-X ~100M configuration (exact instantiated count: see docs / `novabrain-x inspect`)
+# Hidden 512, 12 core blocks, vocab 32000 (BPE with specials 0..3 + 256 byte tokens => 32000 target),
+# ffn_hidden 1984 is chosen to land the instantiated model at ~100.1M trainable parameters.
+model:
+  vocab_size: 32000
+  d_model: 512
+  n_blocks: 12
+  ffn_hidden: 1984
+  conv_kernel: 5
+  dilations: [1, 2, 4]
+  state_decay_rank: 32
+  refine_hidden: 1024
+  reasoning_steps: 2
+  max_reasoning_steps: 4
+  halt_threshold: 0.9
+  ponder_cost_weight: 0.001
+  dropout: 0.0
+  rms_eps: 1.0e-6
+  tie_embeddings: true
+  use_memory_interface: true
+  memory_dim: 128
+  use_aux_heads: true
+  aux_weights:
+    state_pred: 0.0
+    assoc: 0.0
+    retrieval: 0.0
+    planner: 0.0
+    verification: 0.0
+    tool_use: 0.0
+  pad_token_id: 0
+  bos_token_id: 1
+  eos_token_id: 2
+  max_position_embeddings: 2048
+
+training:
+  data_dir: data/pilot_bpe
+  seq_len: 512
+  batch_size: 2
+  grad_accum_steps: 4
+  max_steps: 1000
+  lr: 0.0003
+  min_lr_ratio: 0.1
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  warmup_steps: 50
+  scheduler: cosine
+  mixed_precision: none
+  device: auto
+  seed: 42
+  eval_interval: 100
+  eval_batches: 4
+  log_interval: 10
+  save_interval: 100
+  out_dir: checkpoints/novabrain_x_100m
+  resume: ""
+  num_threads: 0
