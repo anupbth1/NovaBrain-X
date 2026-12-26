@@ -1,84 +1,173 @@
 # NovaBrain
 
-**An experimental AI research platform exploring recurrent language models, associative memory, and modular cognitive systems.**
+**Unified Dual-Engine AI Research Platform**
 
-NovaBrain brings two complementary research tracks into one repository: **NovaBrain-X**, a recurrent and associative neural language-model prototype, and **NovaBrainNext**, a collection of modular cognitive-system experiments. The project focuses on inspectable components, reproducible experiments, and careful reporting rather than production-ready or frontier-model claims.
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/release/python-3100-rc1/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub stars](https://img.shields.io/github/stars/anupbth1/NovaBrain-X.svg?style=social)](https://github.com/anupbth1/NovaBrain-X)
+[![GitHub forks](https://img.shields.io/github/forks/anupbth1/NovaBrain-X.svg?style=social)](https://github.com/anupbth1/NovaBrain-X)
 
-> **Project status:** Experimental research software. The neural and cognitive packages are maintained as separate tracks; this repository does not claim to provide a single, production-ready end-to-end agent. Training datasets and model checkpoints are not included.
+---
 
-## Research tracks
+## 📡 Quick Links
 
-### NovaBrain-X — neural language-model prototype
+- [Documentation](docs/) — Organization, compatibility, and research reports
+- [Import Compatibility Audit](docs/IMPORT_COMPATIBILITY_REPORT.md)
+- [Final Unification Report](FINAL_UNIFICATION_AND_CLEANUP_REPORT.md)
+- [Colab Evaluation Notebook](colab/novabrain_x_20m_eval.ipynb)
+- [GitHub Repository](https://github.com/anupbth1/NovaBrain-X)
 
-The PyTorch-based neural core explores selective recurrent state, causal temporal mixing, and associative binding. Its core model is designed without Transformer self-attention or mixture-of-experts routing. The package also includes training and evaluation utilities, incremental generation, a command-line interface, and separate memory, reasoning, and permissioned-tool components.
+---
 
-### NovaBrainNext — cognitive-system experiments
+## 🧠 Project Overview
 
-An independent set of experiments covering recurrent model cells, working and long-term memory, planning, learned world models, continual learning, and permissioned agents. These modules are research components, not a claim that every capability is integrated into one runtime.
+NovaBrain is an **open-source research platform** combining two complementary AI engine architectures under a single monorepo:
 
-## Get started
+| Engine | Focus | Files |
+|--------|-------|-------|
+| **NovaBrain-X** | Neural language-model prototype | 73 Python source files |
+| **NovaBrainNext** | Cognitive-system experiments | Modular cognitive architecture |
 
-Use Python 3.10 or newer. Install a PyTorch build suitable for your machine using the [official PyTorch instructions](https://pytorch.org/get-started/locally/), then install the remaining Python dependencies:
+**Key Philosophy:** Inspectable components, reproducible experiments, and careful reporting. This is **not** a production-ready AI assistant, nor does it claim frontier-model performance. No pretrained weights or training datasets are distributed.
+
+---
+
+## 🔧 Quick Start
+
+### Prerequisites
+
+- Python **3.10+**
+- PyTorch installation suitable for your platform — [official PyTorch instructions](https://pytorch.org/get-started/locally/)
+- Optional: `psutil` for memory-aware operations
+
+### Installation
 
 ```bash
-python -m pip install numpy pyyaml psutil pytest
+# Install from this repository
+python -m pip install -e .
+
+# Or install core dependencies manually
+python -m pip install numpy pyyaml pytest
 ```
 
-Run commands from the repository root:
+### Basic Usage
 
 ```bash
 # Show available NovaBrain-X commands
 python -m novabrain_x --help
 
-# Inspect the pilot model configuration and parameter count
+# Inspect pilot model configuration
 python -m novabrain_x inspect --config configs/pilot_20m.yaml
 
-# Run a small CPU benchmark
-python -m novabrain_x benchmark --config configs/pilot_20m.yaml --batch-size 1 --seq-len 32 --iters 1 --warmup 0
+# Run small CPU benchmark
+python -m novabrain_x benchmark --config configs/pilot_20m.yaml \
+  --batch-size 1 --seq-len 32 --iters 1 --warmup 0
 ```
 
-Training requires a prepared tokenized dataset. The example configurations expect data under `data/pilot_bpe`, which is intentionally not bundled in this repository; prepare your own dataset and update the configuration before training.
+---
 
-## Repository map
+## 📦 Repository Structure
 
-| Path | Purpose |
-| --- | --- |
-| `novabrain_x/` | Neural model, training, evaluation, generation, memory, reasoning, and tools |
-| `novabrain_next/` | Cognitive architecture and learning experiments |
-| `configs/` | Pilot and larger-model YAML configurations |
-| `experiments/` | Experiment configuration, training log, and report |
-| `tests/` | Neural-engine and cognitive-track tests |
-| `docs/` | Organization, compatibility, validation, and Phase 4 research reports |
-| `colab/` | Evaluation notebook |
+```text
+NovaBrain/
+├── novabrain_x/        # Neural language-model prototype
+│   ├── model.py        # Core recurrent language model
+│   ├── config.py       # YAML configuration schemas
+│   ├── tokenizer.json  # BPE tokenizer (vocab_size=2048)
+│   ├── generation.py   # Incremental text generation
+│   ├── training/       # Training utilities
+│   ├── evaluation/     # Benchmarking and comparison
+│   ├── memory/         # Memory system implementations
+│   ├── reasoning/      # Question answering and reasoning
+│   ├── tools/          # Utility modules (calculator, web search, sandbox)
+│   └── ...
+├── novabrain_next/     # Cognitive-system experiments
+│   ├── agent.py        # Permissioned agent architecture
+│   ├── core.py         # Recurrent language model core
+│   ├── memory.py       # Working and long-term memory
+│   ├── planning.py     # Planning and action selection
+│   ├── world_model.py  # Learned world model
+│   ├── tasks.py        # Task definitions
+│   └── ...
+├── configs/            # YAML configurations (pilot_20m.yaml, novabrain_x_100m.yaml)
+├── experiments/        # Experiment metadata and logs
+├── docs/               # Research reports and documentation
+├── tests/              # Test suites (neural and cognitive tracks)
+├── tokenizer.json      # Shared BPE tokenizer
+├── pyproject.toml      # Package configuration
+├── .gitignore          # Exclusion patterns (checkpoints, caches, datasets)
+└── colab/              # Google Colab evaluation notebook
+```
 
-## Testing
+---
 
-Run the repository test suites with:
+## 📚 Documentation
+
+Included docs (Phase 1–4.6 research reports):
+
+- [Final Unification and Cleanup Report](FINAL_UNIFICATION_AND_CLEANUP_REPORT.md)
+- [Import Compatibility Audit](docs/IMPORT_COMPATIBILITY_REPORT.md)
+- [Post-Organization Validation Report](docs/POST_ORGANIZATION_VALIDATION_REPORT.md)
+- [Phase 4 Final Report](docs/phase4/PHASE4_FINAL_REPORT.md)
+- [20M SimpleWiki Experiment Report](experiments/novabrain_x_simplewiki_20m/final_report.md)
+- [Colab Evaluation Notebook](colab/novabrain_x_20m_eval.ipynb)
+
+---
+
+## ⚠️ Scope & Limitations
+
+**This is a research codebase only:**
+
+- ❌ Not a hosted service or production AI assistant
+- ❌ No pretrained model weights distributed
+- ❌ No training datasets included (prepare your own)
+- ❌ Configurations ≠ evidence of trained models
+- ⚠️ Results specific to published protocols; not general performance guarantees
+
+**Supported use cases:**
+
+- ✅ Inspectable neural/cognitive component research
+- ✅ Reproducible experiment protocols
+- ✅ Modular architecture exploration
+- ✅ Educational and evaluation purposes
+
+---
+
+## 🧪 Testing
 
 ```bash
+# Run test suites
 python -m pytest tests/root tests/novabrain_next -q
 ```
 
-Some retained tests still assume legacy repository paths or experiment fixtures that are not present in this snapshot, so the full suite may report failures unrelated to the runnable CLI checks above.
+*Note: Some retained tests assume legacy paths or fixtures not present in this snapshot. Report results with exact configuration, dataset provenance, and execution environment.*
 
-## Documentation and results
+---
 
-- [Final unification and cleanup report](FINAL_UNIFICATION_AND_CLEANUP_REPORT.md)
-- [Import compatibility audit](docs/IMPORT_COMPATIBILITY_REPORT.md)
-- [Post-organization validation report](docs/POST_ORGANIZATION_VALIDATION_REPORT.md)
-- [Phase 4 final report](docs/phase4/PHASE4_FINAL_REPORT.md)
-- [20M SimpleWiki experiment report](experiments/novabrain_x_simplewiki_20m/final_report.md)
-- [20M evaluation notebook](colab/novabrain_x_20m_eval.ipynb)
+## 🤝 Contributing
 
-Experiment reports describe their own datasets, training budgets, and limitations. Treat measured results as specific to those protocols; they are not general performance guarantees.
+Issues and pull requests are welcome. When submitting experiments, include:
 
-## Scope and limitations
+1. Exact configuration used
+2. Dataset provenance and preprocessing
+3. Execution environment (OS, Python version, PyTorch version)
+4. Evaluation procedure and metrics
+5. Reproducible results with associated reports
 
-- This is a research codebase, not a hosted service or production-ready AI assistant.
-- No pretrained model weights or training corpus are distributed here.
-- The 20M and 100M YAML files are configurations; a configuration is not evidence that a model has been fully trained or benchmarked.
-- Reproduce results with the associated experiment report and record hardware, data, and training settings when sharing new measurements.
+---
 
-## Contributing
+## 📄 License
 
-Focused issues and pull requests are welcome. For experiments, include the exact configuration, dataset provenance, execution environment, and evaluation procedure so results can be interpreted and reproduced.
+Distributed under the **MIT License**. See `LICENSE` for full terms.
+
+---
+
+## 📬 Contact & Repository
+
+- **GitHub:** [anupbth1/NovaBrain-X](https://github.com/anupbth1/NovaBrain-X)
+- **Source:** `C:\project16\NovaBrain`
+- **Research Platform:** Unified dual-engine AI architecture
+
+---
+
+*This project is maintained as a curated monorepo consolidating NovaBrain-X and NovaBrainNext source code, documentation, and tests. Original project directories at `C:\project16\novabrain_x/` and `C:\project16\NovaBrainNext/` remain completely untouched.*
