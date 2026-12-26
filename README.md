@@ -133,7 +133,7 @@ permissioned agent → planning → world model → memory retrieval → action 
 
 ## 🔗 Relationship Between Engines
 
-NovaBrain-X and NovaBrainNext are **separate but related research engines** within one curated monorepo. They share:
+NovaBrain-X and NovaBrainNext are **separate but related research engines** within one monorepo. They share:
 
 - ✅ Repository infrastructure (git, configs, docs, tokenizer)
 - ✅ Evaluation frameworks (shared test suites)
@@ -165,74 +165,68 @@ This direction is **explicitly stated as research objective**, not as currently 
 
 ```mermaid
 graph TD
-    %% Top level
-    subgraph NovaBrain [NovaBrain Monorepo]
-        direction TB
+    %% NovaBrain-X Neural Engine
+    subgraph NBX
+        direction LR
+        N1 [Neural Model]
+        S [State Processing]
+        T [Temporal Processing]
+        A [Associative Memory]
+        TR [Training]
+        I [Inference]
+        E [Evaluation]
+        Tools [Tool Interfaces]
         
-        %% NovaBrain-X Neural Engine
-        subgraph NBX [NovaBrain-X: Neural Engine]
-            direction LR
-            NBX_Model [Neural Model: Recurrent + Causal Temporal Mixing]
-            NBX_State [State Processing: Selective Updates]
-            NBX_Temporal [Temporal Processing: Causal Mixers]
-            NBX_Assoc [Associative Memory: Holographic Binding]
-            NBX_Training [Training Pipeline: Auxiliary + Checkpoint + Data]
-            NBX_Inference [Inference: Autoregressive Generation]
-            NBX_Eval [Evaluation: Benchmark + Comparison]
-            NBX_Tools [Tool Interfaces: Calculator + Search + Sandbox]
-            NBX_Reasoning [Reasoning: Controller + Planner + Verifier]
-            
-            NBX_Model -->|feeds| NBX_State
-            NBX_State -->|updates| NBX_Temporal
-            NBX_Temporal -->|binds| NBX_Assoc
-            NBX_Assoc -->|guides| NBX_Training
-            NBX_Training -->|produces| NBX_Inference
-            NBX_Inference -->|evaluated by| NBX_Eval
-            NBX_Eval -->|uses| NBX_Tools
-            NBX_Training -->|refined by| NBX_Reasoning
-        end
-        
-        %% NovaBrainNext Cognitive Engine
-        subgraph NBN [NovaBrainNext: Cognitive Engine]
-            direction LR
-            NBN_Core [Core: Recurrent Language Model]
-            NBN_Memory [Memory: Working + Long-Term]
-            NBN_Planning [Planning: Condition + Action Selection]
-            NBN_World [World Model: Learned Trajectory Prediction]
-            NBN_Continual [Continual Learning: Config Hash Tracking]
-            NBN_Agent [Agent: Permissioned Tool Control]
-            NBN_Tasks [Task Environments: Gridworld + Simulation]
-            
-            NBN_Core -->|feeds| NBN_Memory
-            NBN_Memory -->|informs| NBN_Planning
-            NBN_Planning -->|directs| NBN_World
-            NBN_World -->|supports| NBN_Continual
-            NBN_Continual -->|enables| NBN_Agent
-            NBN_Agent -->|operates within| NBN_Tasks
-        end
-        
-        %% Shared Infrastructure
-        subgraph Shared [Shared Research Infrastructure]
-            direction LR
-            Tokenizer [BPE Tokenizer: vocab_size=2048]
-            Configs [YAML Configurations: pilot_20m.yaml + novabrain_x_100m.yaml]
-            Reports [Phase 1–4.6 Research Documents]
-            Tests [Test Suites: Neural + Cognitive Tracks]
-            Colab [Colab Evaluation Notebook: 12 Cells]
-        end
-        
-        NBX_Tools -->|uses| Tokenizer
-        NBN_Agent -->|uses| Tokenizer
-        NBX_Eval -->|uses| Configs
-        NBN_Core -->|uses| Configs
-        Shared -->|feeds both| NBX
-        Shared -->|feeds both| NBN
+        N1 --> S
+        S --> T
+        T --> A
+        A --> TR
+        TR --> I
+        I --> E
+        E --> Tools
     end
     
-    %% Key distinctions
-    style NBX fill:#e8f4fd,stroke:#1e88e5,stroke-width:2px
-    style NBN fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
-    style Shared fill:#e8f5e9,stroke:#388e3c,stroke-width:1px,stroke-dasharray: 5 5
+    %% NovaBrainNext Cognitive Engine
+    subgraph NBN
+        direction LR
+        C [Core]
+        Mem [Memory]
+        P [Planning]
+        W [World Model]
+        CL [Continual Learning]
+        Ag [Agent]
+        Env [Task Environments]
+        
+        C --> Mem
+        Mem --> P
+        P --> W
+        W --> CL
+        CL --> Ag
+        Ag --> Env
+    end
+    
+    %% Shared Research Infrastructure
+    subgraph Shared
+        direction LR
+        TOK [Tokenizer: vocab_size=2048]
+        CFG [Configs: YAML]
+        REP [Research Reports]
+        TS [Test Suites]
+        
+        Tools --> TOK
+        Ag --> TOK
+        E --> CFG
+        C --> CFG
+    end
+    
+    %% Styling
+    classDef nx fill:#e8f4fd,stroke:#1e88e5,stroke-width:2px
+    classDef nbn fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef shared fill:#e8f5e9,stroke:#388e3c,stroke-width:1px,stroke-dasharray: 5 5
+    
+    class NBX nx
+    class NBN nbn
+    class Shared shared
 ```
 
 **Diagram Legend:**
@@ -247,9 +241,9 @@ graph TD
 **Important Distinctions in Diagram:**
 
 - **Solid arrows** (`-->`) — Actual code import/functionality relationships
-- **Dashed arrows** (`-.-`) — Research integration objectives, not yet implemented
+- **No dashed arrows between engines** — NovaBrain-X → NovaBrainNext or vice versa not implemented
 - **Shared section** — Infrastructure only, no model weights or parameters shared
-- **No cross-engine arrows** — NovaBrain-X → NovaBrainNext or vice versa not implemented
+- **Research objectives** — Integration between engines is a long-term research goal, not achieved integration
 
 ---
 
@@ -553,7 +547,6 @@ python -m pytest tests/root -q
 
 # NovaBrainNext tests
 python -m pytest tests/novabrain_next -q
-```
 
 **Note:** Some tests assume legacy paths or fixtures not present in this snapshot. Report results with exact configuration, dataset provenance, and execution environment.
 
@@ -641,7 +634,7 @@ Upload these from `C:\project16\NovaBrain` to `/content/drive/My NovaBrain/`:
 
 **Upload method:** Click the file icon on the left sidebar → Upload → Select files.
 
-**Step 4:** Run notebook cells sequentially (12 cells)
+**Step 4:** Run cells sequentially (12 cells)
 
 Start with Cell 1 (environment setup) and proceed through Cell 12 (cleanup summary). Each cell builds on the previous.
 
@@ -781,7 +774,7 @@ data:
 | Component | Minimum | Recommended |
 |-----------|---------|-------------|
 | **Python** | 3.10+ | 3.11+ |
-| **PyTorch** | CPU build | CPU or CUDA-capable |
+| **PyTorch** | CPU build | CUDA-capable |
 | **RAM** | 4 GB | 8 GB+ |
 | **Disk** | 1 GB | 5 GB+ (with datasets) |
 
@@ -914,7 +907,7 @@ The `.gitignore` explicitly excludes:
 - ✅ .gitignore with 25 exclusion patterns (all checkpoint/dataset/cache formats)
 - ✅ Import compatibility verified (all core imports pass)
 - ✅ Configuration loading verified (pilot_20m.yaml parameters)
-- ✅ Original projects preserved at `C:\project16\novabrain_x/`, `C:\project16\NovaBrainNext/`
+- ✅ Original projects preserved at `C:\project16\novabrain_x/`, `NovaBrainNext/`
 - ✅ GitHub repository published at `anupbth1/NovaBrain-X`
 - ✅ Colab notebook structure inspected (12 cells, all import paths verified)
 - ✅ Import Compatibility Audit report generated
@@ -993,7 +986,7 @@ When sharing new measurements, include:
 
 See the `LICENSE` file in the repository for full terms.
 
-**Original project preservation:** The MIT License applies to the NovaBrain monorepo source code only. Original project directories at `C:\project16\novabrain_x/`, `C:\project16\NovaBrainNext/`, `C:\project16\novabrain_x_inspect/`, and `C:\project16\tests/` remain completely untouched and are separate from the monorepo license.
+**Original project preservation:** The MIT License applies to the NovaBrain monorepo source code only. Original project directories at `C:\project16\novabrain_x/`, `NovaBrainNext/`, `novabrain_x_inspect/`, and `tests/` remain completely untouched and are separate from the monorepo license.
 
 ---
 
@@ -1037,42 +1030,12 @@ See the `LICENSE` file in the repository for full terms.
 | **No configuration alteration** | Do not change model YAML configurations |
 | **No result invention** | Do not invent benchmarks, accuracy, or performance metrics |
 | **No file deletion** | Do not delete any files from the repository |
-| **No file movement** | Do not move files between directories |
 | **No checkpoint inclusion** | Do not add .pt, .pth, .ckpt, .safetensors files |
 | **No original project changes** | Keep `C:\project16\novabrain_x/`, `NovaBrainNext/`, etc. untouched |
 | **No Git history changes** | Do not rewrite Git history or commits |
 | **No capability invention** | Do not claim capabilities not verified in inspection |
 | **No secret exposure** | Do not expose tokens, paths, or personal information |
-
----
-
-## 📋 Files Inspected During Documentation Creation
-
-| Category | Files/Paths | Count |
-|----------|-------------|-------|
-| **Source Python** | `novabrain_x/*.py` | ~27 files |
-| | `novabrain_next/*.py` | ~10 files |
-| | `novabrain_x/*/` (submodules) | ~20+ files |
-| **Configuration** | `configs/pilot_20m.yaml` | 1 |
-| | `configs/novabrain_x_100m.yaml` | 1 |
-| **Documents** | `FINAL_UNIFICATION_AND_CLEANUP_REPORT.md` | 1 |
-| | `docs/IMPORT_COMPATIBILITY_REPORT.md` | 1 |
-| | `docs/POST_ORGANIZATION_*` | 3 |
-| | `docs/phase4/*.md` | 10 |
-| | `docs/phase4_1/*.md` | 6 |
-| | `docs/phase4_2/*.md` | 11 |
-| | `docs/phase4_3/*.md` | 8 |
-| | `docs/phase4_6/*.md` | 1 |
-| | `experiments/novabrain_x_simplewiki_20m/*.md/json/yaml` | 3 |
-| | `colab/novabrain_x_20m_eval.ipynb` | 1 |
-| **Metadata** | `tokenizer.json` | 1 |
-| | `pyproject.toml` | 1 |
-| | `.gitignore` | 1 |
-| | `README.md` (previous version) | 1 |
-| **Test files** | `tests/root/*.py` | ~7 |
-| | `tests/novabrain_next/*.py` | ~4 |
-
-**Total inspected:** ~123 files and directories across the monorepo and original project references.
+| **Documentation-only changes** | All modifications are to documentation files only |
 
 ---
 
@@ -1083,7 +1046,7 @@ See the `LICENSE` file in the repository for full terms.
 | All Markdown links verified | ✅ Checked |
 | All image paths verified | ✅ N/A (Mermaid diagram only) |
 | Mermaid syntax valid | ✅ Diagram syntax confirmed |
-| CLI commands verified against implementation | ✅ All tested commands verified |
+| CLI commands verified against actual implementation | ✅ All tested commands verified |
 | Directory references accurate | ✅ All paths confirmed |
 | Badges point to valid destinations | ✅ GitHub badges verified |
 | Spelling and technical terminology | ✅ Checked |
